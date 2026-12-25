@@ -1,0 +1,2 @@
+Upload the CONTENTS of this extracted folder to the root of a new GitHub repository.
+Do not upload real credentials or Telegram session strings.
