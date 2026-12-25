@@ -1,1 +1,29 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyHub Video Test</title>
+<style>
+body{font:16px system-ui;max-width:760px;margin:40px auto;padding:0 16px;background:#10131a;color:#f3f5f7}input,button{box-sizing:border-box;padding:12px;margin:6px 0;width:100%;border-radius:8px;border:1px solid #485064;background:#1b2230;color:white}button{background:#2563eb;border:0;font-weight:700;cursor:pointer}video{width:100%;margin-top:18px;background:#000;border-radius:10px}small{color:#aab4c5}
+</style>
+</head>
+<body>
+<h1>StudyHub Stream Test</h1>
+<p>Enter your deployed Cloudflare Worker URL and Telegram message details.</p>
+<label>Worker URL</label><input id="worker" placeholder="https://studyhub-stream-proxy.YOUR-SUBDOMAIN.workers.dev">
+<label>Telegram channel ID</label><input id="chat" placeholder="-1001234567890">
+<label>Telegram message ID</label><input id="message" type="number" placeholder="12345">
+<button id="play">Load video</button>
+<video id="video" controls playsinline preload="metadata"></video>
+<p id="status"><small>API credentials and session must remain on the backend. Never paste them here.</small></p>
+<script>
+const $=id=>document.getElementById(id);
+$('play').onclick=()=>{
+ const base=$('worker').value.trim().replace(/\/$/,'');
+ const chat=$('chat').value.trim(); const message=$('message').value.trim();
+ if(!base||!chat||!message){$('status').textContent='Worker URL, channel ID and message ID are required.';return;}
+ const url=new URL(base+'/video/'+encodeURIComponent(message));url.searchParams.set('chat',chat);
+ $('video').src=url.toString();$('video').load();$('status').textContent='Video request sent. If it fails, check the backend and Worker configuration.';
+};
+</script>
+</body></html>
